@@ -42,46 +42,6 @@ export default function Home() {
   const [currentView, setCurrentView] = useState<ViewType>('landing')
   const [selectedTool, setSelectedTool] = useState<string | null>(null)
   const [selectedPlantBreedingTool, setSelectedPlantBreedingTool] = useState<string>('genetic-params')
-    // === MOBILE GESTURE BACK FIX ===
-  // Track view history so mobile swipe-back navigates within app instead of closing it
-  const viewHistoryRef = useRef<ViewType[]>(['landing'])
-  const isHandlingBackRef = useRef(false)
-  
-  // Push to browser history - creates entry for gesture back to work
-  const pushToHistory = useCallback((view: ViewType) => {
-    if (isHandlingBackRef.current) return  // Don't push while handling back
-    
-    const lastView = viewHistoryRef.current[viewHistoryRef.current.length - 1]
-    if (view !== lastView) {
-      viewHistoryRef.current.push(view)
-      window.history.pushState({ __bioalign_view: view }, '', window.location.pathname)
-    }
-  }, [])
-  
-  // Handle browser back button / mobile gesture back
-  useEffect(() => {
-    const handlePopState = (event: PopStateEvent) => {
-      if (isHandlingBackRef.current) return
-      isHandlingBackRef.current = true
-      setTimeout(() => { isHandlingBackRef.current = false }, 50)
-      
-      // If we have SPA history, go back within the app
-      if (viewHistoryRef.current.length > 1) {
-        viewHistoryRef.current.pop()  // Remove current
-        const prevView = viewHistoryRef.current[viewHistoryRef.current.length - 1]
-        setCurrentView(prevView)
-        window.scrollTo(0, 0)
-        return
-      }
-      // At root (landing) - let user leave site
-    }
-    
-    window.addEventListener('popstate', handlePopState)
-    // Set initial state - CRITICAL for mobile gesture support
-    window.history.replaceState({ __bioalign_view: 'landing' }, '', window.location.pathname)
-    
-    return () => window.removeEventListener('popstate', handlePopState)
-  }, [])
   // Main navigation handler - switches between views
   const handleNavigate = useCallback((view: string) => {
     setCurrentView(view as ViewType)
@@ -199,30 +159,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-// Use ref to track view history for back button support
-const viewHistoryRef = useRef<ViewType[]>(['landing'])
 
-// Helper to push view to history
-const pushToHistory = useCallback((view: ViewType) => {
-  if (view !== viewHistoryRef.current[viewHistoryRef.current.length - 1]) {
-    viewHistoryRef.current.push(view)
-    window.history.pushState({ view }, '', window.location.pathname)
-  }
-}, [])
-
-// Browser back/forward button handler
-useEffect(() => {
-  const handlePopState = (event: PopStateEvent) => {
-    if (viewHistoryRef.current.length > 1) {
-      viewHistoryRef.current.pop()
-      const previousView = viewHistoryRef.current[viewHistoryRef.current.length - 1]
-      setCurrentView(previousView)
-      window.scrollTo(0, 0)
-    }
-  }
-  window.addEventListener("popstate", handlePopState)
-  // ...
-}, [])
         {/* Research Workflow */}
         <section id="workflow" className="py-24 relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
