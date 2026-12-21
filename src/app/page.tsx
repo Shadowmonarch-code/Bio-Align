@@ -8,7 +8,6 @@ import ToolsShowcase from '@/components/landing/tools-showcase'
 import HowToUseGuide from '@/components/landing/how-to-use'
 import WorkflowSection from '@/components/landing/workflow'
 import StatisticsSection from '@/components/landing/statistics'
-import TestimonialsSection from '@/components/landing/testimonials'
 import PartnersSection from '@/components/landing/partners'
 import FAQSection from '@/components/landing/faq'
 import FooterSection from '@/components/landing/footer'
@@ -248,16 +247,6 @@ useEffect(() => {
         <section id="statistics" className="py-24 relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <StatisticsSection />
-            <div className="flex justify-end mt-8 pt-6 border-t border-border/50">
-              <BackToTopLink />
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonials */}
-        <section id="testimonials" className="py-24 relative">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <TestimonialsSection />
             <div className="flex justify-end mt-8 pt-6 border-t border-border/50">
               <BackToTopLink />
             </div>
