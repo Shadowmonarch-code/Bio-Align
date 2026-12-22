@@ -27,54 +27,55 @@ export interface ToolCategory {
 }
 
 // Tool Categories
-export const toolCategories: ToolCategory[] = [
+const categoryDefinitions: Omit<ToolCategory, 'count'>[] = [
   {
     id: 'sequence',
-    name: 'Sequence Analysis',
-    description: 'DNA, RNA, and protein sequence analysis tools',
+    name: 'Sequence Analysis & Processing',
+    description: 'Sequence composition, transformations, and feature identification',
     icon: 'Dna',
     color: '#10B981',
-    count: 15,
+  },
+  {
+    id: 'similarity-search',
+    name: 'Sequence Similarity & Database Search',
+    description: 'Compare sequence records against reference databases',
+    icon: 'Search',
+    color: '#0EA5E9',
   },
   {
     id: 'alignment',
     name: 'Sequence Alignment',
-    description: 'Pairwise and multiple sequence alignment',
+    description: 'Compare sequences through pairwise and multiple alignments',
     icon: 'ArrowLeftRight',
     color: '#3B82F6',
-    count: 8,
   },
   {
     id: 'structure',
-    name: 'Structure Prediction',
-    description: 'Protein and RNA structure analysis',
+    name: 'Protein Structure & Topology',
+    description: 'Protein secondary structure and membrane topology analysis',
     icon: 'Atom',
     color: '#8B5CF6',
-    count: 10,
   },
   {
     id: 'genomics',
-    name: 'Genomics',
-    description: 'Genome assembly, annotation, and variant analysis',
+    name: 'Genome Annotation & Variants',
+    description: 'Genome annotation and sequence variation analysis',
     icon: 'CircleDot',
     color: '#F59E0B',
-    count: 12,
   },
   {
     id: 'transcriptomics',
-    name: 'Transcriptomics',
-    description: 'RNA-seq and gene expression analysis',
+    name: 'Gene Expression & Pathways',
+    description: 'Differential expression and pathway analysis',
     icon: 'FlaskConical',
     color: '#EC4899',
-    count: 9,
   },
   {
     id: 'phylogenetics',
-    name: 'Phylogenetics',
-    description: 'Evolutionary tree construction and analysis',
+    name: 'Phylogenetics & Evolution',
+    description: 'Construction and interpretation of evolutionary trees',
     icon: 'TreePine',
     color: '#059669',
-    count: 7,
   },
   {
     id: 'docking',
@@ -82,7 +83,6 @@ export const toolCategories: ToolCategory[] = [
     description: 'Protein-ligand docking simulations',
     icon: 'Atom',
     color: '#6366F1',
-    count: 6,
   },
   {
     id: 'crispr',
@@ -90,7 +90,6 @@ export const toolCategories: ToolCategory[] = [
     description: 'Guide RNA design and off-target prediction',
     icon: 'Scissors',
     color: '#EF4444',
-    count: 5,
   },
   {
     id: 'primer',
@@ -98,15 +97,13 @@ export const toolCategories: ToolCategory[] = [
     description: 'PCR primer design and validation',
     icon: 'TestTube',
     color: '#14B8A6',
-    count: 8,
   },
   {
     id: 'utilities',
-    name: 'Utilities',
-    description: 'File conversion and general utilities',
+    name: 'Data Formats & Utilities',
+    description: 'File format conversion and sequence data utilities',
     icon: 'Settings',
     color: '#6B7280',
-    count: 14,
   },
 ];
 
@@ -125,7 +122,7 @@ const allTools: BioTool[] = [
     id: 'blast',
     name: 'BLAST Search',
     description: 'Search sequences against NCBI databases using BLAST algorithm',
-    category: 'sequence',
+    category: 'similarity-search',
     icon: 'Search',
     status: 'available',
     popularity: 98,
@@ -406,6 +403,12 @@ const allTools: BioTool[] = [
     lastUpdated: '2024-02-15',
   },
 ];
+
+// Derive category totals from actual catalog entries, not placeholder counts.
+export const toolCategories: ToolCategory[] = categoryDefinitions.map(category => ({
+  ...category,
+  count: allTools.filter(tool => tool.category === category.id).length,
+}));
 
 // Get all tools
 export function getAllTools(): BioTool[] {
