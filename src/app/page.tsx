@@ -1,7 +1,8 @@
 'use client'
 
-import React, { useState, useCallback } from 'react'
+import React, { useState, useCallback, useEffect } from 'react'
 import Navbar from '@/components/landing/navbar'
+import { urlForView, viewFromUrl } from '@/lib/general-navigation'
 import HeroSection from '@/components/landing/hero'
 import FeaturesSection from '@/components/landing/features'
 import ToolsShowcase from '@/components/landing/tools-showcase'
@@ -39,7 +40,22 @@ import { ErrorBoundary } from '@/components/error-boundary'
 type ViewType = 'landing' | 'dashboard' | 'tools' | 'analysis' | 'upload' | 'databases' | 'settings' | 'documentation' | 'tutorials' | 'coffee' | 'about' | 'workspaces' | 'dataset' | 'plant-breeding' | 'thesis' | 'analyze-data'
 
 export default function Home() {
-  const [currentView, setCurrentView] = useState<ViewType>('landing')
+  const [currentView, setViewState] = useState<ViewType>('landing')
+  const setCurrentView = useCallback((view: ViewType) => {
+    setViewState(view)
+    const url = urlForView(view)
+    // Keep general views shareable without changing the existing tool dispatch.
+    if (window.location.pathname + window.location.search + window.location.hash !== url) {
+      window.history.pushState(null, '', url)
+    }
+  }, [])
+
+  useEffect(() => {
+    const syncView = () => setViewState(viewFromUrl(window.location.search, window.location.hash))
+    syncView()
+    window.addEventListener('popstate', syncView)
+    return () => window.removeEventListener('popstate', syncView)
+  }, [])
   const [selectedTool, setSelectedTool] = useState<string | null>(null)
   const [selectedPlantBreedingTool, setSelectedPlantBreedingTool] = useState<string>('genetic-params')
   // Main navigation handler - switches between views
@@ -245,7 +261,7 @@ export default function Home() {
         </section>
 
         {/* Footer */}
-        <FooterSection />
+        <FooterSection onNavigate={handleNavigate} />
 
         {/* Floating Back to Top Navigation */}
         <SectionNav showIndicator={true} scrollThreshold={300} />
@@ -941,7 +957,7 @@ export default function Home() {
           </Button>
         </div>
       </div>
-      <FooterSection />
+      <FooterSection onNavigate={handleNavigate} />
     </main>
   )
 }

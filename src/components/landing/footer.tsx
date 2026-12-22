@@ -61,7 +61,7 @@ const socialLinks = [
   },
 ];
 
-export default function FooterSection() {
+export default function FooterSection({ onNavigate }: { onNavigate?: (view: string) => void }) {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -75,36 +75,16 @@ export default function FooterSection() {
 
     const elementId = href.substring(1);
 
-    // About section
-    if (elementId === 'about') {
-      window.dispatchEvent(
-        new CustomEvent('navigate', {
-          detail: { view: 'about' },
-        })
-      );
-      return;
-    }
-
-    // Try finding section on current page
     const element = document.getElementById(elementId);
-
     if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
-    } else {
-      // Fallback to custom navigation
-      window.dispatchEvent(
-        new CustomEvent('navigate', {
-          detail: { view: elementId },
-        })
-      );
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (onNavigate && ['about', 'databases', 'documentation', 'tutorials', 'coffee'].includes(elementId)) {
+      onNavigate(elementId);
     }
   };
 
   return (
-    <footer className="relative bg-zinc-950 text-white overflow-hidden mt-auto">
+    <footer id="contact" className="relative bg-zinc-950 text-white overflow-hidden mt-auto">
 
       {/* Background Decoration */}
       <div className="absolute inset-0 pointer-events-none">

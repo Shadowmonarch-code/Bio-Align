@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
+import { generalRedirects } from "./src/lib/general-navigation";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  async redirects() { return generalRedirects; },
   /* config options here */
   typescript: {
     ignoreBuildErrors: true,
