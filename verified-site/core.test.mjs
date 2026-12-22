@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {composition,parseCsv,profileCsv,numericInput,stats} from './core.mjs';
+test('DNA counts and GC fraction use only known bases',()=>{const x=composition('>example\nAACCggTTNN');assert.deepEqual(x.counts,{A:2,C:2,G:2,T:2,N:2});assert.equal(x.length,10);assert.equal(x.canonical,8);assert.equal(x.gc,50)});
+test('all ambiguous returns unavailable; not zero',()=>assert.equal(composition('NNN').gc,null));
+test('bad alphabets, empty and multiple records fail closed',()=>{for(const s of ['','ACGU','>a\nAC\n>b\nTG','>\nAC'])assert.throws(()=>composition(s))});
+test('quoted CSV, escaped quotes and multiline values',()=>assert.deepEqual(parseCsv('a,b\r\n"x,y","a""b"\r\n"x\ny",2\r\n'),{header:['a','b'],rows:[['x,y','a"b'],['x\ny','2']]}));
+test('ragged rows, duplicate headers and malformed quotes rejected',()=>{for(const s of ['a,b\n1','a,a\n1,2','a\n"x','a\n"x"z','a\na"b'])assert.throws(()=>parseCsv(s))});
+test('CSV empty column and missing values reported',()=>{const p=profileCsv('id,x,y\na,1,\nb,3,\nc,,');assert.equal(p.rowCount,3);assert.equal(p.columns[1].missing,1);assert.equal(p.columns[1].stats.mean,2);assert.equal(p.columns[2].kind,'empty');assert.equal(p.columns[2].stats,null)});
+test('known numeric sample',()=>{assert.deepEqual(numericInput('1, 2, 3'),{n:3,mean:2,median:2,min:1,max:3,sampleSD:1});assert.equal(stats([1,3]).median,2);assert.equal(stats([4]).sampleSD,null)});
+test('invalid and nonfinite values are rejected',()=>{for(const s of ['1, bad','1e999','NaN',''])assert.throws(()=>numericInput(s))});
+test('input limit enforced',()=>assert.throws(()=>composition('A'.repeat(1000001))));

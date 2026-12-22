@@ -1,0 +1,27 @@
+{
+  "$schema":"https://openapi.vercel.sh/vercel.json",
+  "framework":null,
+  "installCommand":"",
+  "buildCommand":"node --test verified-site/core.test.mjs verified-site/site.test.mjs",
+  "outputDirectory":"site-dist",
+  "cleanUrls":true,
+  "redirects":[
+    {"source":"/register","destination":"/login","permanent":false},
+    {"source":"/support","destination":"/contact","permanent":false},
+    {"source":"/coffee","destination":"/contact","permanent":false},
+    {"source":"/docs","destination":"/documentation","permanent":false},
+    {"source":"/features","destination":"/tools","permanent":false},
+    {"source":"/dashboard/settings","destination":"/settings","permanent":false},
+    {"source":"/dashboard/projects","destination":"/workspaces","permanent":false},
+    {"source":"/dashboard/workspaces","destination":"/workspaces","permanent":false},
+    {"source":"/dashboard/workflows","destination":"/workspaces","permanent":false},
+    {"source":"/dashboard/databases","destination":"/databases","permanent":false},
+    {"source":"/analysis","destination":"/feature-status","permanent":false},
+    {"source":"/upload","destination":"/tools","permanent":false},
+    {"source":"/dataset","destination":"/tools/csv","permanent":false},
+    {"source":"/plant-breeding","destination":"/feature-status","permanent":false},
+    {"source":"/thesis","destination":"/feature-status","permanent":false},
+    {"source":"/analyze-data","destination":"/feature-status","permanent":false}
+  ],
+  "headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"X-Frame-Options","value":"DENY"}]}]
+}
